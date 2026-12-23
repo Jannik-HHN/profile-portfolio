@@ -273,6 +273,180 @@ footer{margin-top:80px}
 #matrix{position:fixed;inset:0;z-index:150;pointer-events:none;opacity:0;transition:opacity 1s}
 #matrix.on{opacity:.85}
 
+/* ---------- Projects ---------- */
+.repos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px}
+.repo{text-align:left;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;cursor:pointer;transition:.3s;color:var(--text);font:inherit;position:relative;overflow:hidden}
+.repo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.repo:hover{border-color:var(--dim);transform:translateY(-3px)}
+.repo.on{border-color:var(--accent);box-shadow:0 18px 50px -25px var(--glow)}
+.repo.on::after{transform:scaleX(1)}
+.repo .rn{font-family:var(--mono);font-size:14px;color:var(--accent2);font-weight:700;display:flex;align-items:center;gap:8px}
+.repo .rn .vis{font-size:10.5px;font-weight:500;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:1px 8px;margin-left:auto}
+.repo p{font-size:13.5px;color:var(--muted);margin:8px 0 12px;line-height:1.5}
+.repo .meta{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+.repo .meta i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.proj{display:none}
+.proj.on{display:block;animation:projIn .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes projIn{from{opacity:0;transform:translateY(16px)}}
+.proj-head{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;margin-bottom:26px;align-items:start}
+.proj-head h3{font-size:clamp(22px,3vw,30px);line-height:1.2;letter-spacing:-.02em;margin:6px 0 12px}
+.proj-head .kicker{font-family:var(--mono);font-size:12.5px;color:var(--accent)}
+.proj-head p{color:var(--muted);font-size:15.5px;margin-bottom:14px}
+.proj-head p b{color:var(--text)}
+.proj-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.facts{font-family:var(--mono);font-size:13px;padding:16px 20px}
+.facts div{display:flex;gap:12px;padding:6px 0;border-bottom:1px dashed var(--border)}
+.facts div:last-child{border:none}
+.facts span{color:var(--accent3);min-width:92px}
+.facts b{color:var(--text);font-weight:500}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+.pcard{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;position:relative;overflow:hidden}
+.pcard h4{font-family:var(--mono);font-size:13px;color:var(--accent);margin-bottom:14px;font-weight:500}
+.pcard h4 .o-muted{font-weight:400}
+.big-stat{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;font-family:var(--mono)}
+.big-stat .from{font-size:30px;color:var(--dim);text-decoration:line-through;text-decoration-color:var(--pink)}
+.big-stat .arrow{color:var(--accent2);font-size:24px}
+.big-stat .to{font-size:58px;font-weight:800;line-height:1;color:var(--accent)}
+.big-stat .unit{color:var(--muted);font-size:15px}
+.big-stat .delta{margin-left:auto;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);padding:3px 10px;border-radius:999px;font-size:13px}
+.loop{margin-top:16px;display:grid;gap:10px}
+.loop .row{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.loop .track{height:16px;border-radius:5px;background:var(--panel2);overflow:hidden;display:flex}
+.loop .track i{display:block;height:100%;width:0;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.loop .track i.w{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--pink) 45%,transparent) 0 6px,color-mix(in srgb,var(--pink) 20%,transparent) 6px 12px)}
+.loop .track i.d{background:var(--accent2)}
+.loop .legend{display:flex;gap:16px;font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:2px}
+.loop .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.dar .row{display:grid;grid-template-columns:110px 1fr 34px;gap:12px;align-items:center;font-family:var(--mono);font-size:12.5px;margin-bottom:12px;color:var(--muted)}
+.dar .bar{height:10px;border-radius:6px;background:var(--panel2);overflow:hidden}
+.dar .bar i{display:block;height:100%;width:0;border-radius:6px;background:var(--dim);transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.dar .row.win{color:var(--text)}
+.dar .row.win .bar i{background:linear-gradient(90deg,var(--accent2),var(--accent))}
+.dar .row.win b{color:var(--accent)}
+.dar .note{font-family:var(--mono);font-size:11.5px;color:var(--dim);margin-top:6px}
+.pipeline{display:flex;gap:10px;flex-wrap:wrap;padding:20px}
+.stage{flex:1;min-width:140px;background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-family:var(--mono);transition:.3s;position:relative}
+.stage .st{font-size:12.5px;color:var(--text);font-weight:700;display:flex;align-items:center;gap:8px}
+.stage .st .ico{width:16px;height:16px;border-radius:50%;border:2px solid var(--dim);display:inline-grid;place-items:center;font-size:10px;flex:none}
+.stage .sub{font-size:11px;color:var(--dim);margin-top:6px;line-height:1.5}
+.stage.run{border-color:var(--warn);box-shadow:0 0 0 1px var(--warn),0 10px 30px -15px var(--warn)}
+.stage.run .ico{border-color:var(--warn);border-top-color:transparent;animation:spin .8s linear infinite}
+.stage.ok{border-color:color-mix(in srgb,var(--accent) 60%,var(--border))}
+.stage.ok .ico{border-color:var(--accent);background:var(--accent);color:var(--bg)}
+.stage.ok .ico::after{content:"✓";font-weight:800}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ci-log{background:#05070b;border-top:1px solid var(--border);font-family:var(--mono);font-size:12.5px;line-height:1.65;padding:14px 18px;height:190px;overflow-y:auto;color:var(--muted);white-space:pre-wrap}
+.ci-log .t{color:var(--dim)}
+.ci-bar{display:flex;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid var(--border);background:var(--panel2);font-family:var(--mono);font-size:12px;color:var(--muted);flex-wrap:wrap}
+.ci-bar .btn{padding:7px 14px;font-size:12.5px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:20px}
+.shot{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:var(--panel2);cursor:zoom-in;aspect-ratio:4/3;padding:0;font:inherit;color:inherit}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .5s,filter .3s;display:block}
+.shot.contain img{object-fit:contain;background:#fff}
+.shot:hover img{transform:scale(1.06)}
+.shot figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;font-family:var(--mono);font-size:11.5px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.85));text-align:left}
+.rts-hero{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);cursor:zoom-in;min-height:100%}
+.rts-hero{min-height:300px}
+.rts-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.rts-hero .badge{position:absolute;top:12px;left:12px;font-family:var(--mono);font-size:11.5px;background:rgba(0,0,0,.65);color:#fff;padding:4px 10px;border-radius:999px;backdrop-filter:blur(4px)}
+.remote{display:grid;grid-template-columns:1.45fr 1fr;gap:0}
+.field-wrap{position:relative;border-right:1px solid var(--border);outline:none}
+.field-wrap:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
+#field{display:block;width:100%;height:360px;background:#1b2417}
+.field-hint{position:absolute;left:10px;bottom:10px;font-family:var(--mono);font-size:11px;color:#fff;background:rgba(0,0,0,.55);padding:4px 9px;border-radius:6px;pointer-events:none}
+.field-hint kbd,.kbdk{font-family:var(--mono);font-size:10.5px;border:1px solid var(--dim);border-bottom-width:2px;border-radius:4px;padding:0 4px;color:var(--text);background:var(--panel2)}
+.btapp{display:flex;flex-direction:column;background:#303030;min-width:0}
+.btapp .appbar{background:#1565c0;color:#fff;font-family:var(--sans);font-weight:700;padding:10px 14px;display:flex;align-items:center;gap:10px;font-size:15px}
+.btapp .appbar .conn{margin-left:auto;font-family:var(--mono);font-size:11px;font-weight:500;opacity:.85}
+.btlog{flex:1;height:200px;overflow-y:auto;padding:10px 12px;font-family:var(--mono);font-size:12.5px;line-height:1.55;color:#22e33a}
+.btlog .in{color:#9aa}
+.btpad{display:grid;grid-template-columns:repeat(3,1fr) 1.6fr;gap:6px;padding:10px;background:#2a2a2a}
+.btpad button{background:#5a5a5a;border:none;color:#fff;font-family:var(--sans);font-size:14px;font-weight:600;padding:9px 4px;border-radius:3px;cursor:pointer;transition:.15s;min-width:0}
+.btpad button:hover{background:#6c6c6c}
+.btpad button:active,.btpad button.on{background:#1e88e5}
+.btpad .e{visibility:hidden}
+.gauge{padding:16px 20px;border-top:1px solid var(--border)}
+.gauge .scale{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,#2f81f7 0 36.2%,#3fb950 36.2% 58.7%,#d29922 58.7% 97.8%,#6e7681 97.8%)}
+.gauge .needle{position:absolute;top:-6px;width:4px;height:26px;border-radius:2px;background:var(--text);box-shadow:0 0 10px var(--text);left:0;transform:translateX(-2px);transition:left 1s cubic-bezier(.2,.9,.3,1.2)}
+.gauge .labels{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-top:8px}
+.gauge .read{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);margin-bottom:12px;gap:10px;flex-wrap:wrap}
+.gauge .read b{font-size:22px}
+.gauge .read span{font-size:12px;color:var(--muted)}
+.armviz{display:flex;gap:16px;align-items:center;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.armviz svg{width:150px;height:96px;flex:none}
+.armviz b{color:var(--accent2);font-weight:500}
+.code-mini{font-family:var(--mono);font-size:12px;line-height:1.6;background:#05070b;border-radius:10px;padding:14px 16px;overflow-x:auto;color:var(--muted);border:1px solid var(--border);white-space:pre}
+.code-mini .k{color:var(--pink)}.code-mini .f{color:var(--accent2)}.code-mini .s{color:#a5d6ff}.code-mini .n{color:var(--warn)}.code-mini .c{color:var(--dim)}
+.issues{list-style:none;font-size:14px;color:var(--muted)}
+.issues li{padding:7px 0 7px 26px;position:relative;border-bottom:1px dashed var(--border)}
+.issues li:last-child{border:none}
+.issues li::before{content:"●";position:absolute;left:4px;color:var(--pink);font-size:11px;top:10px}
+.issues li.fix::before{content:"✓";color:var(--accent);font-size:13px;top:7px}
+.issues b{color:var(--text);font-weight:600}
+.aws{display:grid;grid-template-columns:1.25fr 1fr}
+.aws-svg-wrap{padding:14px;border-right:1px solid var(--border);min-width:0}
+#awsSvg{width:100%;height:auto;display:block}
+#awsSvg .edge{stroke:var(--border);stroke-width:2;fill:none;transition:stroke .3s}
+#awsSvg .edge.hot{stroke:var(--accent);stroke-dasharray:6 6;animation:dash .6s linear infinite}
+#awsSvg .edge.dashed{stroke-dasharray:3 5}
+@keyframes dash{to{stroke-dashoffset:-12}}
+#awsSvg .node rect{stroke:rgba(255,255,255,.08);stroke-width:1;transition:.3s}
+#awsSvg .node.hot rect{stroke:#fff;stroke-width:2.5;filter:drop-shadow(0 0 10px var(--glow))}
+#awsSvg .node text{font-family:var(--mono);fill:var(--text)}
+#awsSvg .node .ic{fill:#fff;font-size:22px;font-weight:700}
+#awsSvg .node .lb{font-size:11px;fill:var(--muted)}
+#awsSvg .node.hot .lb{fill:var(--text)}
+#awsSvg .packet{fill:var(--accent);filter:drop-shadow(0 0 6px var(--accent))}
+#awsSvg .plabel{font-family:var(--mono);font-size:10.5px;fill:var(--accent);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.flows{display:flex;flex-direction:column;min-width:0}
+.flow-btns{display:flex;flex-wrap:wrap;gap:8px;padding:16px;border-bottom:1px solid var(--border)}
+.flow-btns button{font-family:var(--mono);font-size:12px;padding:7px 11px;border-radius:8px;border:1px solid var(--border);background:var(--panel2);color:var(--muted);cursor:pointer;transition:.2s}
+.flow-btns button:hover{color:var(--text);border-color:var(--dim)}
+.flow-btns button.on{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:700}
+.steps{list-style:none;padding:12px 16px;font-family:var(--mono);font-size:12.5px;overflow-y:auto;max-height:420px;counter-reset:s}
+.steps li{padding:8px 10px 8px 34px;border-radius:8px;color:var(--dim);position:relative;transition:.3s;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:8px;top:8px;width:18px;height:18px;border-radius:50%;border:1px solid var(--border);display:grid;place-items:center;font-size:10px}
+.steps li.done{color:var(--muted)}
+.steps li.done::before{content:"✓";background:color-mix(in srgb,var(--accent) 25%,transparent);border-color:var(--accent);color:var(--accent)}
+.steps li.cur{color:var(--text);background:var(--panel2);box-shadow:inset 2px 0 0 var(--accent)}
+.steps li.cur::before{border-color:var(--accent);color:var(--accent)}
+.steps li b{color:var(--accent2);font-weight:500}
+.steps .empty{color:var(--dim);padding:20px 10px;text-align:center}
+.steps .empty::before{display:none}
+.ddb{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12px}
+.ddb th{text-align:left;color:var(--muted);font-weight:500;padding:8px 10px;border-bottom:1px solid var(--border);background:var(--panel2);white-space:nowrap}
+.ddb td{padding:8px 10px;border-bottom:1px solid var(--border);white-space:nowrap;color:var(--text)}
+.ddb td:first-child{color:var(--accent2);max-width:110px;overflow:hidden;text-overflow:ellipsis}
+.ddb tr{transition:.2s;cursor:pointer}
+.ddb tbody tr:hover{background:var(--panel2)}
+.ddb .ty{display:inline-block;padding:1px 7px;border-radius:5px;font-size:10.5px;background:var(--panel2);border:1px solid var(--border);color:var(--muted)}
+.ddb .ty.f{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 50%,var(--border))}
+.ddb-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px}
+.video-box{border-radius:12px;overflow:hidden;border:1px solid var(--border);background:#000}
+.video-box video{display:block;width:100%;max-height:420px;background:#000}
+.team{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.team span{font-family:var(--mono);font-size:12px;padding:4px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--border);color:var(--muted)}
+.team span.me{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 50%,var(--border))}
+/* lightbox */
+#lightbox{position:fixed;inset:0;z-index:250;background:rgba(0,0,0,.88);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;flex-direction:column;padding:40px 20px;cursor:zoom-out}
+#lightbox.show{display:flex;animation:fade .2s}
+#lightbox img{max-width:min(1300px,94vw);max-height:80vh;border-radius:10px;box-shadow:0 30px 100px rgba(0,0,0,.8);background:#fff;animation:pop .25s cubic-bezier(.2,.9,.3,1.2)}
+#lightbox .cap{font-family:var(--mono);color:#ddd;font-size:13px;margin-top:16px;text-align:center}
+#lightbox .nav{position:absolute;top:50%;transform:translateY(-50%);font-size:28px;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);width:48px;height:48px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+#lightbox .nav:hover{background:rgba(255,255,255,.18)}
+#lightbox .prev{left:20px}#lightbox .next{right:20px}
+/* easter eggs */
+#fx{position:fixed;inset:0;z-index:140;pointer-events:none}
+.train{position:fixed;bottom:40px;left:100vw;z-index:160;pointer-events:none;font-family:var(--mono);font-size:13px;line-height:1.15;color:var(--accent);white-space:pre;text-shadow:0 0 10px var(--glow);animation:train 7s linear forwards}
+@keyframes train{to{transform:translateX(calc(-100vw - 110%))}}
+.frog{position:fixed;bottom:40px;left:-80px;z-index:160;font-size:54px;pointer-events:none;animation:frog 4.5s linear forwards}
+@keyframes frog{0%{transform:translate(0,0)}10%{transform:translate(10vw,-90px)}20%{transform:translate(20vw,0)}30%{transform:translate(30vw,-90px)}40%{transform:translate(40vw,0)}50%{transform:translate(50vw,-90px)}60%{transform:translate(60vw,0)}70%{transform:translate(70vw,-90px)}80%{transform:translate(80vw,0)}90%{transform:translate(90vw,-90px)}100%{transform:translate(calc(100vw + 100px),0)}}
+.ach-pop{position:fixed;top:80px;right:20px;z-index:310;background:var(--panel);border:1px solid var(--warn);border-radius:12px;padding:12px 16px;display:flex;gap:12px;align-items:center;font-family:var(--mono);font-size:12.5px;box-shadow:0 20px 50px rgba(0,0,0,.5);animation:achIn .5s cubic-bezier(.2,.9,.3,1.3),achOut .4s 3.6s forwards;max-width:320px}
+.ach-pop .i{font-size:28px}
+.ach-pop small{color:var(--warn);display:block;font-size:10.5px;letter-spacing:.08em}
+@keyframes achIn{from{transform:translateX(120%)}}
+@keyframes achOut{to{transform:translateX(130%);opacity:0}}
+
 /* ---------- Responsive ---------- */
 @media (max-width:980px){
   .hero{grid-template-columns:1fr;gap:90px}
@@ -281,6 +455,10 @@ footer{margin-top:80px}
   .stats{grid-template-columns:repeat(2,1fr)}
   .skills,.edu{grid-template-columns:1fr 1fr}
   .kbd-hint .long{display:none}
+  .proj-head,.pgrid,.remote,.aws{grid-template-columns:1fr}
+  .field-wrap,.aws-svg-wrap{border-right:none;border-bottom:1px solid var(--border)}
+  .repos{grid-template-columns:1fr}
+  .steps{max-height:300px}
 }
 @media (max-width:640px){
   .skills,.edu{grid-template-columns:1fr}
@@ -291,6 +469,12 @@ footer{margin-top:80px}
   .statusbar .hide-sm{display:none!important}
   pre.code{font-size:12px}
   .scroll-hint{display:none}
+  #field{height:260px}
+  .field-hint{display:none}
+  .btpad button{font-size:12px}
+  #lightbox .nav{display:none}
+  .big-stat .to{font-size:46px}
+  .big-stat .delta{margin-left:0}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
@@ -315,6 +499,7 @@ footer{margin-top:80px}
       <a class="tab active" data-target="home"><i style="color:#3178c6">TS</i>index.ts</a>
       <a class="tab" data-target="about"><i style="color:#519aba">MD</i>about.md</a>
       <a class="tab" data-target="experience"><i style="color:#f05133">⎇</i>experience.log</a>
+      <a class="tab" data-target="projects"><i style="color:#dcb67a">▸</i>projects/</a>
       <a class="tab" data-target="skills"><i style="color:#cb171e">YML</i>skills.yml</a>
       <a class="tab" data-target="education"><i style="color:#f1e05a">{}</i>education.json</a>
       <a class="tab" data-target="terminal"><i style="color:#89e051">$_</i>terminal.sh</a>
@@ -405,10 +590,217 @@ footer{margin-top:80px}
   </div>
 </section>
 
+<!-- ============ PROJECTS ============ -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="num">03.</span><h2>Featured Projects</h2><span class="path">~/projects $ ls -la</span></div>
+
+    <div class="repos reveal" id="repos">
+      <button class="repo on" data-p="etas">
+        <div class="rn">📁 etas-continuous-testing<span class="vis">thesis</span></div>
+        <p>Product-centric continuous testing for AUTOSAR components — feedback loop cut from 41 to 10 days.</p>
+        <div class="meta"><span><i style="background:#3572A5"></i>Python</span><span>⚙ AUTOSAR</span><span>🏁 2024–25</span></div>
+      </button>
+      <button class="repo" data-p="robot">
+        <div class="rn">📁 soil-moisture-robot<span class="vis">hardware</span></div>
+        <p>Bluetooth-controlled tracked robot with a 3D-printed arm that probes soil moisture.</p>
+        <div class="meta"><span><i style="background:#00979D"></i>Arduino C++</span><span>🖨 Fusion360</span><span>❄ 2023/24</span></div>
+      </button>
+      <button class="repo" data-p="cloud">
+        <div class="rn">📁 video-streaming-aws<span class="vis">cloud</span></div>
+        <p>Serverless video streaming platform on AWS — Lambda, API Gateway, Cognito, S3 &amp; DynamoDB.</p>
+        <div class="meta"><span><i style="background:#f1e05a"></i>JavaScript</span><span>☁ AWS</span><span>🎬 2023</span></div>
+      </button>
+    </div>
+
+    <!-- ===== ETAS / Master thesis ===== -->
+    <div class="proj on" id="proj-etas">
+      <div class="proj-head">
+        <div>
+          <div class="kicker">// master thesis · ETAS GmbH (Bosch Group) · M.Sc. Software Engineering @ HHN</div>
+          <h3>Automotive Software Component Testing &amp; Validation using a Product-Centric Continuous Testing Approach</h3>
+          <p>Modern cars run on <b>70+ ECUs</b>. Their AUTOSAR basic-software components were tested in isolation — integration and system test results reached developers only weeks later. I evaluated test frameworks, migrated a pilot set of component tests to the <b>RTA-CAR</b> toolchain and built a two-stage continuous-testing pipeline that compiles, builds and runs a <b>virtual ECU</b> on every change.</p>
+          <div class="proj-tags"><span class="tag-s">AUTOSAR</span><span class="tag-s">RTA-CAR</span><span class="tag-s">vECU</span><span class="tag-s">Python</span><span class="tag-s">Continuous Testing</span><span class="tag-s">Ethernet / UDP / ICMP</span><span class="tag-s">DAR</span></div>
+        </div>
+        <div class="window facts">
+          <div><span>company</span><b>ETAS — Middleware Solutions</b></div>
+          <div><span>location</span><b>Abstatt, DE</b></div>
+          <div><span>period</span><b>May 2024 → Feb 2025</b></div>
+          <div><span>method</span><b>DAR · pilot migration</b></div>
+          <div><span>framework</span><b>RTA-CAR (ATF + QTF)</b></div>
+          <div><span>result</span><b class="o-acc">−76% feedback time</b></div>
+        </div>
+      </div>
+
+      <div class="pgrid">
+        <div class="pcard" id="loopCard">
+          <h4>feedback_loop.diff <span class="o-muted">— waiting for transitions vs. continuous</span></h4>
+          <div class="big-stat"><span class="from">41</span><span class="arrow">→</span><span class="to" id="loopTo">41</span><span class="unit">days</span><span class="delta">−76%</span></div>
+          <div class="loop">
+            <div class="row"><span>old</span><div class="track" data-seg="d1,w9,d1,d1,w8,d1,w9,d1,w8,d1,d1"></div></div>
+            <div class="row"><span>new</span><div class="track" data-seg="d1,d1,d1,d1,d1,d1,w4"></div></div>
+            <div class="legend"><span><i style="background:var(--accent2)"></i>code / integration / system test</span><span><i style="background:color-mix(in srgb,var(--pink) 45%,transparent)"></i>waiting for transition</span></div>
+          </div>
+        </div>
+        <div class="pcard dar" id="darCard">
+          <h4>decision_analysis.dar <span class="o-muted">— weighted framework scores</span></h4>
+          <div class="row"><span>CANoe + vECU</span><div class="bar"><i data-w="45"></i></div><b>45</b></div>
+          <div class="row win"><span>RTA-CAR 🏆</span><div class="bar"><i data-w="52"></i></div><b>52</b></div>
+          <div class="row"><span>BSWSim</span><div class="bar"><i data-w="35"></i></div><b>35</b></div>
+          <div class="note">criteria: features · team know-how · maintainability · migration effort · product testing · extensibility</div>
+        </div>
+      </div>
+
+      <div class="window" id="ciWin">
+        <div class="win-bar"><div class="dots sm"><span></span><span></span><span></span></div><div class="name">.pipeline/continuous-testing.yml — RTA-CAR</div></div>
+        <div class="pipeline" id="pipeline"></div>
+        <div class="ci-bar"><button class="btn primary" id="ciRun">▶ Run pipeline</button><span id="ciStatus">idle · waiting for commit</span></div>
+        <div class="ci-log" id="ciLog"><span class="t">$ </span>press “Run pipeline” to trigger a virtual ECU build &amp; test…</div>
+      </div>
+
+      <div class="gallery" id="gal-etas">
+        <button class="shot contain" data-src="assets/projects/etas-pipeline.webp" data-cap="Two-stage pipeline: ATF (config &amp; code generation) → QTF (build &amp; run vECU)"><img loading="lazy" src="assets/projects/etas-pipeline.webp" alt="Pipeline stages"><figcaption>Pipeline stages</figcaption></button>
+        <button class="shot contain" data-src="assets/projects/etas-autosar.webp" data-cap="AUTOSAR layered architecture: ASW · RTE · BSW (Service, ECU Abstraction, MCAL) · Complex Drivers"><img loading="lazy" src="assets/projects/etas-autosar.webp" alt="AUTOSAR layers"><figcaption>AUTOSAR layers</figcaption></button>
+        <button class="shot contain" data-src="assets/projects/etas-testlevels.webp" data-cap="Test levels: unit → component → feature → product test"><img loading="lazy" src="assets/projects/etas-testlevels.webp" alt="Test levels"><figcaption>Test levels</figcaption></button>
+        <button class="shot contain" data-src="assets/projects/etas-dar.webp" data-cap="DAR methodology — weighted criteria per framework"><img loading="lazy" src="assets/projects/etas-dar.webp" alt="DAR matrix"><figcaption>DAR scoring</figcaption></button>
+        <button class="shot contain" data-src="assets/projects/etas-loop-before.webp" data-cap="Before: sequential hand-offs with long waiting times"><img loading="lazy" src="assets/projects/etas-loop-before.webp" alt="Feedback loop before"><figcaption>Feedback loop — old</figcaption></button>
+        <button class="shot contain" data-src="assets/projects/etas-loop-after.webp" data-cap="After: continuous testing shortens the loop to 10 days"><img loading="lazy" src="assets/projects/etas-loop-after.webp" alt="Feedback loop after"><figcaption>Feedback loop — new</figcaption></button>
+      </div>
+    </div>
+
+    <!-- ===== RTS / Soil moisture robot ===== -->
+    <div class="proj" id="proj-robot">
+      <div class="proj-head">
+        <div>
+          <div class="kicker">// Real-Time Systems · M.Sc. Software Engineering @ HHN · WS 2023/24</div>
+          <h3>Soil Moisture Inspecting Robot — “Devastator”</h3>
+          <p>A tracked <b>DFRobot Devastator</b> driven by a <b>Romeo V1</b> (Arduino) board, remote-controlled via an <b>HC-08 Bluetooth</b> module. We designed a two-segment arm in <b>Fusion360</b>, 3D-printed it and mounted a soil-moisture probe on its tip. Two positional servos move <b>synchronously</b> (interpolated speeds) to drive the probe into the ground, then the analog reading is classified and streamed back to the phone.</p>
+          <p>Tested in the field — in the snow. ❄</p>
+          <div class="proj-tags"><span class="tag-s">C++ / Arduino</span><span class="tag-s">PlatformIO</span><span class="tag-s">Bluetooth (UART)</span><span class="tag-s">Servos</span><span class="tag-s">Fusion360</span><span class="tag-s">3D printing</span></div>
+          <div class="team"><span class="me">Jannik Faas</span><span>Rabiya Basri</span><span>Rida Samar Sadat</span></div>
+        </div>
+        <button class="rts-hero shot" style="aspect-ratio:auto" data-src="assets/projects/rts-hero.webp" data-cap="The Devastator probing the soil next to a snowy cabbage leaf"><img src="assets/projects/rts-hero.webp" alt="Robot in the snow"><span class="badge">📍 field test · winter 2023</span></button>
+      </div>
+
+      <div class="window" id="remoteWin">
+        <div class="win-bar"><div class="dots sm"><span></span><span></span><span></span></div><div class="name">devastator-remote — simulator (try it!)</div></div>
+        <div class="remote">
+          <div class="field-wrap" id="fieldWrap" tabindex="0" aria-label="Robot simulator. Use W A S D to drive, Q/E to move the arm, M to measure.">
+            <canvas id="field"></canvas>
+            <div class="field-hint">click here, then <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> drive · <kbd>Q</kbd>/<kbd>E</kbd> arm · <kbd>M</kbd> measure</div>
+          </div>
+          <div class="btapp">
+            <div class="appbar">☰ Terminal<span class="conn" id="btConn">● HC-08 connected</span></div>
+            <div class="btlog" id="btLog"></div>
+            <div class="btpad">
+              <button class="e"></button><button data-c="F">^</button><button class="e"></button><button data-c="D">Arm Down</button>
+              <button data-c="L">&lt;</button><button data-c="S">○</button><button data-c="R">&gt;</button><button data-c="U">Arm Up</button>
+              <button class="e"></button><button data-c="B">v</button><button class="e"></button><button data-c="M">Measure</button>
+            </div>
+          </div>
+        </div>
+        <div class="gauge">
+          <div class="read"><b id="gVal" class="o-muted">— —</b><span id="gTxt">no measurement yet · lower the arm and press Measure</span></div>
+          <div class="scale"><div class="needle" id="gNeedle"></div></div>
+          <div class="labels"><span>0 · water</span><span>370 · humid</span><span>600 · dry</span><span>1000+ · not in soil</span></div>
+        </div>
+      </div>
+
+      <div class="pgrid" style="margin-top:20px">
+        <div class="pcard">
+          <h4>arm.cpp <span class="o-muted">— synchronised servo interpolation</span></h4>
+          <div class="armviz" style="margin-bottom:14px">
+            <svg viewBox="0 0 150 96" id="armSvg"><rect x="10" y="66" width="70" height="20" rx="4" fill="var(--panel2)" stroke="var(--border)"/><circle cx="24" cy="88" r="6" fill="var(--dim)"/><circle cx="66" cy="88" r="6" fill="var(--dim)"/><line id="seg1" x1="40" y1="62" x2="100" y2="30" stroke="var(--accent2)" stroke-width="6" stroke-linecap="round"/><line id="seg2" x1="100" y1="30" x2="110" y2="80" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/><circle cx="40" cy="62" r="5" fill="var(--warn)"/><circle id="joint" cx="100" cy="30" r="4.5" fill="var(--warn)"/><line x1="0" y1="94" x2="150" y2="94" stroke="#6b4f2a" stroke-width="3"/></svg>
+            <div>servo_bottom: <b id="sB">80°</b><br>servo_top: <b id="sT">0°</b><br><span class="o-muted" id="sState">arm retracted</span></div>
+          </div>
+<div class="code-mini"><span class="k">for</span> (<span class="k">int</span> i = start_pos_bottom; i &lt; final_pos_bottom; i++) {
+  j += <span class="f">abs</span>(final_pos_top - start_pos_top)
+     / <span class="f">abs</span>(final_pos_bottom - start_pos_bottom);
+  servo_bottom.<span class="f">write</span>(i);        <span class="c">// 80 → 160</span>
+  servo_top.<span class="f">write</span>(<span class="f">floor</span>(j));   <span class="c">//  0 →  80</span>
+  <span class="f">delay</span>(<span class="n">10</span>);
+}</div>
+        </div>
+        <div class="pcard">
+          <h4>LESSONS_LEARNED.md <span class="o-muted">— bugs we hit (and fixed)</span></h4>
+          <ul class="issues">
+            <li class="fix"><b>RX/TX swapped</b> — the HC-08 talked, nobody listened. Crossing the lines fixed it.</li>
+            <li class="fix"><b>Flashing blocked</b> — the Bluetooth module shares the serial pins; unplug before upload.</li>
+            <li class="fix"><b>Weak penetration</b> — lower slowly first, then full speed to push the probe into the soil.</li>
+            <li class="fix"><b>Random base rotation</b> while flashing — the rotation servo was disabled (still mounted).</li>
+            <li><b>Servo jitter on battery</b> and fragile printed parts (one fixed with superglue 🙈).</li>
+            <li><b>Next:</b> vertical drill slider, autonomous navigation &amp; auto-watering.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="gallery" id="gal-robot">
+        <button class="shot" data-src="assets/projects/rts-snow-1.webp" data-cap="Field test in the snow"><img loading="lazy" src="assets/projects/rts-snow-1.webp" alt="Robot in snow"><figcaption>Field test #1</figcaption></button>
+        <button class="shot" data-src="assets/projects/rts-snow-2.webp" data-cap="Arm lowered — probe in the ground"><img loading="lazy" src="assets/projects/rts-snow-2.webp" alt="Robot in snow 2"><figcaption>Probe in the ground</figcaption></button>
+        <button class="shot" data-src="assets/projects/rts-arm.webp" data-cap="3D-printed two-segment arm with servos and moisture probe"><img loading="lazy" src="assets/projects/rts-arm.webp" alt="Robot arm"><figcaption>3D-printed arm</figcaption></button>
+        <button class="shot" data-src="assets/projects/rts-sensor.webp" data-cap="Soil moisture probe fixed with a rubber band (prototype life)"><img loading="lazy" src="assets/projects/rts-sensor.webp" alt="Sensor"><figcaption>Sensor tip</figcaption></button>
+        <button class="shot" data-src="assets/projects/rts-build.webp" data-cap="Assembling servos and printed parts"><img loading="lazy" src="assets/projects/rts-build.webp" alt="Build"><figcaption>Assembly</figcaption></button>
+        <button class="shot contain" data-src="assets/projects/rts-wiring.webp" data-cap="Wiring &amp; pin assignment: Romeo V1, servos, HC-08, sensor, battery"><img loading="lazy" src="assets/projects/rts-wiring.webp" alt="Wiring"><figcaption>Wiring diagram</figcaption></button>
+        <button class="shot" data-src="assets/projects/rts-terminal.webp" data-cap="Serial Bluetooth Terminal: driving, measuring DRY [969] then HUMID [595]"><img loading="lazy" src="assets/projects/rts-terminal.webp" alt="Bluetooth terminal" style="object-position:top"><figcaption>Real BT log</figcaption></button>
+      </div>
+    </div>
+
+    <!-- ===== Cloud / Video streaming ===== -->
+    <div class="proj" id="proj-cloud">
+      <div class="proj-head">
+        <div>
+          <div class="kicker">// Cloud Computing · M.Sc. Software Engineering @ HHN · SS 2023</div>
+          <h3>Serverless Video Streaming Platform on AWS</h3>
+          <p>A video platform where users can <b>sign up, watch and upload</b> videos. The frontend is a static site on <b>S3</b>; an <b>HTTP API Gateway</b> exposes three routes backed by individual <b>Lambda</b> functions. <b>Cognito</b> handles registration with e-mail verification and protects the routes via JWT; video metadata lives in <b>DynamoDB</b> and videos in a private S3 bucket, accessed only through short-lived <b>presigned URLs</b> (uploads limited to 50 MB).</p>
+          <p>Everything scales automatically — no servers to manage. Pick a flow on the right of the diagram to watch the requests travel. ↓</p>
+          <div class="proj-tags"><span class="tag-s">AWS Lambda</span><span class="tag-s">API Gateway</span><span class="tag-s">Cognito</span><span class="tag-s">S3</span><span class="tag-s">DynamoDB</span><span class="tag-s">IAM</span><span class="tag-s">JavaScript</span><span class="tag-s">Bootstrap</span></div>
+          <div class="team"><span class="me">Jannik Faas</span><span>Philipp Senfft</span></div>
+        </div>
+        <div class="video-box"><video controls preload="metadata" poster="assets/projects/cc-website.webp" src="assets/projects/cc-demo.mp4"></video></div>
+      </div>
+
+      <div class="window">
+        <div class="win-bar"><div class="dots sm"><span></span><span></span><span></span></div><div class="name">architecture.drawio — interactive</div></div>
+        <div class="aws">
+          <div class="aws-svg-wrap"><svg id="awsSvg" viewBox="0 0 640 540"></svg></div>
+          <div class="flows">
+            <div class="flow-btns" id="flowBtns"></div>
+            <ol class="steps" id="flowSteps"><li class="empty">▶ choose a request flow above</li></ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="pgrid" style="margin-top:20px">
+        <div class="pcard" style="padding-bottom:16px">
+          <h4>dynamodb › VideoItems <span class="o-muted">— scan (click a row)</span></h4>
+          <div class="ddb-wrap"><table class="ddb"><thead><tr><th>videoID</th><th>author</th><th>time</th><th>title</th><th>type</th></tr></thead><tbody id="ddbBody"></tbody></table></div>
+        </div>
+        <div class="pcard">
+          <h4>routes.http <span class="o-muted">— HTTP API</span></h4>
+<div class="code-mini"><span class="n">GET</span>  /movies              <span class="c"># public · list items</span>
+     → λ getDbItems  → DynamoDB.scan
+<span class="n">GET</span>  /movies/{videoID}    <span class="c"># 🔒 Cognito JWT</span>
+     → λ getVideo    → S3 presigned GET
+<span class="n">POST</span> /movies              <span class="c"># 🔒 Cognito JWT</span>
+     → λ uploadVideo → DynamoDB.putItem
+                     → S3 presigned PUT
+                       <span class="c"># ≤ 50 MB, uuid4 key</span></div>
+        </div>
+      </div>
+
+      <div class="gallery" id="gal-cloud">
+        <button class="shot contain" data-src="assets/projects/cc-architecture.webp" data-cap="Original AWS architecture diagram"><img loading="lazy" src="assets/projects/cc-architecture.webp" alt="AWS architecture"><figcaption>Architecture diagram</figcaption></button>
+        <button class="shot" data-src="assets/projects/cc-website.webp" data-cap="Main page: featured &amp; user videos (logged in as Jannik)"><img loading="lazy" src="assets/projects/cc-website.webp" alt="Website" style="object-position:top"><figcaption>Frontend</figcaption></button>
+        <button class="shot" data-src="assets/projects/cc-database.webp" data-cap="DynamoDB table with video items"><img loading="lazy" src="assets/projects/cc-database.webp" alt="Database"><figcaption>DynamoDB items</figcaption></button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ SKILLS ============ -->
 <section id="skills">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="num">03.</span><h2>Skills &amp; Tools</h2><span class="path">~/skills.yml</span></div>
+    <div class="sec-head reveal"><span class="num">04.</span><h2>Skills &amp; Tools</h2><span class="path">~/skills.yml</span></div>
     <div class="skills" id="skillGrid"></div>
     <div class="sk-note reveal">💡 click any skill to filter the git log by it</div>
   </div>
@@ -417,7 +809,7 @@ footer{margin-top:80px}
 <!-- ============ EDUCATION ============ -->
 <section id="education">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="num">04.</span><h2>Education</h2><span class="path">~/education.json</span></div>
+    <div class="sec-head reveal"><span class="num">05.</span><h2>Education</h2><span class="path">~/education.json</span></div>
     <div class="edu" id="eduGrid"></div>
   </div>
 </section>
@@ -425,7 +817,7 @@ footer{margin-top:80px}
 <!-- ============ TERMINAL ============ -->
 <section id="terminal">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="num">05.</span><h2>Interactive shell</h2><span class="path">try typing <kbd>help</kbd></span></div>
+    <div class="sec-head reveal"><span class="num">06.</span><h2>Interactive shell</h2><span class="path">try typing <kbd>help</kbd></span></div>
     <div class="window term reveal">
       <div class="win-bar"><div class="dots sm"><span></span><span></span><span></span></div><div class="name">jannik@portfolio: ~</div></div>
       <div class="term-body" id="termBody">
@@ -441,7 +833,7 @@ footer{margin-top:80px}
 <section id="contact">
   <div class="wrap">
     <div class="contact reveal">
-      <div class="mono" style="color:var(--accent)">06. // what's next?</div>
+      <div class="mono" style="color:var(--accent)">07. // what's next?</div>
       <h2>Let's <span class="grad" style="background:linear-gradient(120deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent">connect</span>.</h2>
       <p>Whether it's software architecture, DevOps, testing automation or just a good tech chat — my inbox is open.</p>
       <div class="btns" id="contactBtns"></div>
@@ -456,6 +848,7 @@ footer{margin-top:80px}
   <div class="clickable" id="sbBranch">⎇ main</div>
   <div class="hide-sm">⟳ 0 ↓ 1 ↑</div>
   <div class="hide-sm">⊘ 0 ⚠ 0</div>
+  <div class="clickable" id="sbAch" title="Achievements — secrets found">🏆 0/0</div>
   <div class="right">
     <div id="sbPos">Ln 1, Col 1</div>
     <div class="hide-sm">UTF-8</div>
@@ -487,7 +880,8 @@ const EXPERIENCE = [
   { id:"etas", hash:"5e9b0d4", logo:"etas", title:"Master Thesis", company:"ETAS", type:"Fixed-term",
     start:"2024-05", end:"2024-12", location:"Abstatt, Baden-Württemberg", mode:"Hybrid",
     summary:"Testing and validating automotive software components based on a product-centric continuous-testing approach.",
-    tags:["AUTOSAR","Test Automation","Continuous Testing"] },
+    tags:["AUTOSAR","Test Automation","Continuous Testing","Python","CI/CD"],
+    details:[["Highlights",["Evaluated CANoe + vECU, RTA-CAR and BSWSim with the DAR methodology — RTA-CAR won (52 vs. 45 / 35)","Migrated a pilot set of component tests to Python on a virtual ECU (vECU)","Built a two-stage pipeline: ATF (config & code generation) → QTF (build & run vECU)","Reduced the feedback loop from 41 to 10 days — see projects/etas-continuous-testing"]]] },
   { id:"premaster", hash:"c41d8e7", logo:"bosch", title:"PreMaster Software Development", company:"Bosch", type:"Full-time",
     start:"2022-04", end:"2023-02", location:"Abstatt, Baden-Württemberg", mode:"Hybrid",
     summary:"Two-stage qualification programme combining hands-on industry experience with a subsequent master's degree — rotating through several business units and topics.",
@@ -520,7 +914,7 @@ const EXPERIENCE = [
 ];
 
 const EDUCATION = [
-  { deg:"M.Sc.", title:"Software Engineering", school:"Hochschule Heilbronn — Technik, Wirtschaft & Informatik", from:"2023-03", to:"2025-02", file:"master.json", extra:"Software Development · DevOps · +4" },
+  { deg:"M.Sc.", title:"Software Engineering", school:"Hochschule Heilbronn — Technik, Wirtschaft & Informatik", from:"2023-03", to:"2025-02", file:"master.json", extra:"Thesis: Continuous Testing @ ETAS" },
   { deg:"B.Sc.", title:"Software Engineering", school:"Hochschule Heilbronn — Technik, Wirtschaft & Informatik", from:"2018-09", to:"2022-03", file:"bachelor.json", extra:"Thesis: Kubernetes @ Bosch" },
   { deg:"Fachhochschulreife", title:"Mechatronics", school:"Robert-Bosch-Schule", from:"2015-09", to:"2018-07", file:"fhr.json", extra:"alongside apprenticeship @ Bosch" },
 ];
@@ -759,7 +1153,7 @@ $("#sbTheme").addEventListener("click", () => { const n = THEMES[(THEMES.indexOf
 const out = $("#termOut"), tin = $("#termIn"), tbody = $("#termBody");
 const hist = []; let hIdx = 0;
 const print = (html, cls="") => { out.insertAdjacentHTML("beforeend", `<div class="line ${cls}">${html}</div>`); tbody.scrollTop = tbody.scrollHeight; };
-const FILES = { "about.md":"about", "experience.log":"experience", "skills.yml":"skills", "education.json":"education", "contact.sh":"contact", "README.md":"readme" };
+const FILES = { "about.md":"about", "experience.log":"experience", "skills.yml":"skills", "education.json":"education", "contact.sh":"contact", "README.md":"readme", "projects/":"projects", ".secrets":"secrets" };
 const COMMANDS = {
   help: () => [
     "<span class='o-acc'>Available commands:</span>",
@@ -768,12 +1162,14 @@ const COMMANDS = {
     "  <span class='o-acc2'>experience</span>    work history (git log)",
     "  <span class='o-acc2'>education</span>     degrees",
     "  <span class='o-acc2'>skills</span>        tech stack",
+    "  <span class='o-acc2'>projects</span>      featured projects (open &lt;name&gt;)",
     "  <span class='o-acc2'>contact</span>       how to reach me",
     "  <span class='o-acc2'>ls</span> / <span class='o-acc2'>cat</span> &lt;file&gt;  browse files",
     "  <span class='o-acc2'>theme</span> &lt;name&gt;  " + THEMES.join(" | "),
     "  <span class='o-acc2'>goto</span> &lt;section&gt; jump to a section",
     "  <span class='o-acc2'>neofetch</span>      system info",
     "  <span class='o-acc2'>matrix</span>        follow the white rabbit",
+    "  <span class='o-acc2'>secrets</span>       achievements found so far 🏆",
     "  <span class='o-acc2'>clear</span>         clear the screen",
     "<span class='o-muted'>Tip: ↑/↓ for history, Tab to autocomplete.</span>"].join("\n"),
   whoami: () => "<span class='o-acc'>Jannik Faas</span> — Software Developer · Software Component Engineer @ Hitachi Rail · Region Stuttgart, DE",
@@ -791,6 +1187,8 @@ const COMMANDS = {
   },
   ls: () => Object.keys(FILES).map(f => `<span class='o-acc2'>${f}</span>`).join("  "),
   cat: a => { if (!a) return "<span class='o-err'>cat: missing file operand</span>"; const k = FILES[a];
+    if (k === "projects") return COMMANDS.projects();
+    if (k === "secrets") return COMMANDS.secrets();
     if (k === "readme") return "# Jannik Faas\n> Building reliable software, one commit at a time.\nRun <span class='o-acc2'>help</span> to explore.";
     return k ? COMMANDS[k]() : `<span class='o-err'>cat: ${esc(a)}: No such file or directory</span>`; },
   theme: a => a ? (setTheme(a) ? `Theme switched to <span class='o-acc'>${a}</span>` : `<span class='o-err'>unknown theme '${esc(a)}'</span>. Try: ${THEMES.join(", ")}`) : `Current: ${$("#sbThemeName").textContent}. Available: ${THEMES.join(", ")}`,
@@ -805,8 +1203,25 @@ const COMMANDS = {
                    <span class='o-acc2'>Theme:</span> ${$("#sbThemeName").textContent}
                    <span class='o-acc2'>Location:</span> Stuttgart, DE`,
   matrix: () => { startMatrix(); return "<span class='o-acc'>Wake up, Neo…</span> (press Esc to exit)"; },
-  sudo: () => "<span class='o-err'>jannik is not in the sudoers file. This incident will be reported.</span> 😉",
-  "rm": a => a && a.includes("-rf") ? "<span class='o-err'>Nice try. 🙃 Production is protected.</span>" : "rm: permission denied",
+  sudo: () => { unlock("sudo"); return "<span class='o-err'>jannik is not in the sudoers file. This incident will be reported.</span> 😉"; },
+  "rm": a => a && a.includes("-rf") ? (unlock("rmrf"), "<span class='o-err'>Nice try. 🙃 Production is protected.</span>") : "rm: permission denied",
+  projects: () => ["<span class='o-acc'>~/projects</span>",
+    "drwxr-xr-x  <span class='o-acc2'>etas-continuous-testing/</span>  master thesis · AUTOSAR · 41 → 10 days feedback",
+    "drwxr-xr-x  <span class='o-acc2'>soil-moisture-robot/</span>      Arduino · Bluetooth · 3D-printed arm",
+    "drwxr-xr-x  <span class='o-acc2'>video-streaming-aws/</span>      Lambda · API Gateway · Cognito · S3 · DynamoDB",
+    "<span class='o-muted'>try: open robot | open etas | open cloud · rta-car build · ssh devastator · aws s3 ls · curl /movies</span>"].join("\n"),
+  open: a => { const m = {etas:"etas",thesis:"etas",robot:"robot",rts:"robot",devastator:"robot",cloud:"cloud",aws:"cloud"}[(a||"").toLowerCase().split(/[-/]/)[0]];
+    if (!m) return "usage: open etas | robot | cloud"; setTimeout(() => openProject(m, true), 200); return `→ opening projects/${m}…`; },
+  "rta-car": () => { openProject("etas"); setTimeout(() => { $("#ciWin").scrollIntoView({behavior:"smooth", block:"center"}); runPipeline(); }, 300); return "→ triggering continuous-testing pipeline on a virtual ECU…"; },
+  pipeline: () => COMMANDS["rta-car"](),
+  ssh: a => { if (!/devastator|robot/i.test(a||"")) return `ssh: Could not resolve hostname ${esc(a||"")}`; openProject("robot"); setTimeout(() => { $("#remoteWin").scrollIntoView({behavior:"smooth", block:"center"}); $("#fieldWrap").focus({preventScroll:true}); }, 300);
+    return "Connecting to HC-08 via Bluetooth… <span class='o-acc'>connected</span>.\nDrive with W A S D · Q/E arm · M measure. Find some water 💧"; },
+  aws: a => /s3\s+ls/.test(a||"") ? "2023-06-21  trinity-frontend-bucket\n2023-06-21  trinity-video-bucket   <span class='o-muted'>(private · presigned URLs only)</span>" : "usage: aws s3 ls",
+  curl: a => /movies/.test(a||"") ? "HTTP/2 200  content-type: application/json\n" + esc(JSON.stringify(window.DDB.map(r => ({videoID:r[0].slice(0,8)+"…", author:r[1], title:r[3], type:r[4]})), null, 1)) : "usage: curl /movies",
+  sl: () => { sl(); return "🚆 choo choo!"; },
+  snow: () => { letItSnow(); return "❄ let it snow…"; },
+  secrets: () => { const k = Object.keys(ACH); return [`<span class='o-warn'>🏆 Achievements ${achGot.size}/${k.length}</span>`, ...k.map(x => achGot.has(x) ? `  <span class='o-acc'>✓ ${ACH[x][0]} ${ACH[x][1]}</span> <span class='o-muted'>— ${ACH[x][2]}</span>` : `  <span class='o-muted'>✗ ??? ${x==="konami"?"— ↑↑↓↓←→←→BA":x==="snow"?"— just type it, anywhere":x==="frog"?"— hiding in a database":x==="water"?"— a robot might find it":""}</span>`)].join("\n"); },
+  achievements: () => COMMANDS.secrets(),
   date: () => new Date().toString(),
   echo: a => esc(a || ""),
   pwd: () => "/home/jannik/portfolio",
@@ -838,7 +1253,7 @@ tin.addEventListener("keydown", e => {
   }
 });
 tbody.addEventListener("click", () => { if (!getSelection().toString()) tin.focus({preventScroll:true}); });
-$("#termSuggest").innerHTML = ["help","whoami","neofetch","experience","skills","theme dracula","matrix","clear"].map(c=>`<button>${c}</button>`).join("");
+$("#termSuggest").innerHTML = ["help","whoami","projects","ssh devastator","rta-car build","curl /movies","secrets","clear"].map(c=>`<button>${c}</button>`).join("");
 $$("#termSuggest button").forEach(b => b.addEventListener("click", () => { runCmd(b.textContent); tin.focus({preventScroll:true}); }));
 print("Welcome to <span class='o-acc'>JannikOS</span> — interactive portfolio shell.");
 print("Type <span class='o-acc2'>help</span> to see available commands.\n", "o-muted");
@@ -846,6 +1261,7 @@ print("Type <span class='o-acc2'>help</span> to see available commands.\n", "o-m
 /* ===================== MATRIX EASTER EGG ===================== */
 let matrixRAF = null;
 function startMatrix(){
+  unlock("matrix");
   const c = $("#matrix"), ctx = c.getContext("2d");
   c.width = innerWidth; c.height = innerHeight; c.classList.add("on");
   const cols = Math.floor(c.width/16), drops = Array(cols).fill(0).map(()=>Math.random()*-50);
@@ -862,7 +1278,7 @@ function startMatrix(){
 }
 function stopMatrix(){ const c = $("#matrix"); c.classList.remove("on"); setTimeout(()=>{ cancelAnimationFrame(matrixRAF); c.getContext("2d").clearRect(0,0,c.width,c.height); }, 1000); }
 const KONAMI = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"]; let kpos = 0;
-addEventListener("keydown", e => { kpos = (e.key === KONAMI[kpos]) ? kpos+1 : (e.key === KONAMI[0] ? 1 : 0); if (kpos === KONAMI.length) { kpos = 0; startMatrix(); toast("🐇 Konami code unlocked!"); } });
+addEventListener("keydown", e => { kpos = (e.key === KONAMI[kpos]) ? kpos+1 : (e.key === KONAMI[0] ? 1 : 0); if (kpos === KONAMI.length) { kpos = 0; startMatrix(); unlock("konami"); } });
 
 /* ===================== COMMAND PALETTE ===================== */
 const PAL = [
@@ -873,6 +1289,15 @@ const PAL = [
   {ic:"⎇", label:"Filter experience: Python", hint:"git log", run:()=>{ activeFilter=null; setFilter("Python"); $("#experience").scrollIntoView({behavior:"smooth"}); }},
   {ic:"⊕", label:"Expand all commits", hint:"git show", run:()=>{ $$(".commit .card[role=button]").forEach(c=>{c.parentElement.classList.add("open");c.setAttribute("aria-expanded","true");}); $("#experience").scrollIntoView({behavior:"smooth"}); }},
   {ic:"⊖", label:"Collapse all commits", hint:"git show", run:()=>$$(".commit").forEach(c=>c.classList.remove("open"))},
+  {ic:"📁", label:"Open project: ETAS continuous testing", hint:"projects", run:()=>openProject("etas", true)},
+  {ic:"📁", label:"Open project: Soil moisture robot", hint:"projects", run:()=>openProject("robot", true)},
+  {ic:"📁", label:"Open project: AWS video streaming", hint:"projects", run:()=>openProject("cloud", true)},
+  {ic:"▶", label:"Run CI pipeline (vECU)", hint:"etas", run:()=>runCmd("rta-car")},
+  {ic:"🤖", label:"Drive the Devastator robot", hint:"robot", run:()=>runCmd("ssh devastator")},
+  {ic:"☁", label:"Play AWS flow: watch a video", hint:"cloud", run:()=>{ openProject("cloud", true); setTimeout(()=>window.playAwsFlow(2), 600); }},
+  {ic:"❄", label:"Let it snow", hint:"easter egg", run:letItSnow},
+  {ic:"🚆", label:"Choo choo", hint:"easter egg", run:sl},
+  {ic:"🏆", label:"Show achievements", hint:"secrets", run:()=>{ $("#terminal").scrollIntoView({behavior:"smooth"}); setTimeout(()=>runCmd("secrets"),500); }},
   {ic:"✉", label:"Contact Jannik", hint:"contact", run:()=>$("#contact").scrollIntoView({behavior:"smooth"})},
   {ic:"⌁", label:"Enter the Matrix", hint:"easter egg", run:startMatrix},
   {ic:"↻", label:"Replay boot sequence", hint:"system", run:()=>{ sessionStorage.removeItem("booted"); location.reload(); }},
@@ -886,7 +1311,7 @@ function renderPal(){
   $$("li[data-i]", palList).forEach(li => { li.addEventListener("click", () => execPal(+li.dataset.i)); li.addEventListener("mousemove", () => { if (palSel !== +li.dataset.i) { palSel = +li.dataset.i; renderPal(); } }); });
   $("li.sel", palList)?.scrollIntoView({block:"nearest"});
 }
-function openPal(){ pal.classList.add("show"); palIn.value = ""; palSel = 0; renderPal(); palIn.focus(); }
+function openPal(){ unlock("palette"); pal.classList.add("show"); palIn.value = ""; palSel = 0; renderPal(); palIn.focus(); }
 function closePal(){ pal.classList.remove("show"); }
 function execPal(i){ const p = palItems[i]; closePal(); p && p.run(); }
 $("#openPalette").addEventListener("click", openPal);
@@ -902,6 +1327,323 @@ addEventListener("keydown", e => {
   else if (e.key === "Escape") { closePal(); stopMatrix(); }
   else if (e.key === "/" && document.activeElement === document.body) { e.preventDefault(); openPal(); }
 });
+/* ===================== ACHIEVEMENTS (easter eggs) ===================== */
+const ACH = {
+  konami:   ["🎮","Old school","Entered the Konami code"],
+  matrix:   ["🐇","Red pill","Entered the Matrix"],
+  sudo:     ["🛡","Nice try","Tried to sudo"],
+  rmrf:     ["💣","Chaos engineer","Tried rm -rf"],
+  sl:       ["🚆","Choo choo","Typed sl (fitting for a railway engineer)"],
+  snow:     ["❄","Field conditions","Let it snow — like our robot test day"],
+  pipeline: ["✅","Green build","Ran the continuous-testing pipeline"],
+  water:    ["💧","Hydrologist","Found water with the Devastator"],
+  frog:     ["🐸","Chilling","Found the frog in the database"],
+  palette:  ["⌘","Power user","Opened the command palette"],
+  themes:   ["🎨","Ricer","Tried every theme"],
+  aws:      ["☁","Cloud architect","Played every AWS request flow"],
+};
+const achGot = new Set(JSON.parse(localStorage.getItem("ach") || "[]").filter(k => ACH[k]));
+function renderAch(){ $("#sbAch").textContent = `🏆 ${achGot.size}/${Object.keys(ACH).length}`; }
+function unlock(k){
+  if (!ACH[k] || achGot.has(k)) return;
+  achGot.add(k); localStorage.setItem("ach", JSON.stringify([...achGot])); renderAch();
+  const [i,t,d] = ACH[k], el = document.createElement("div");
+  el.className = "ach-pop"; el.innerHTML = `<span class="i">${i}</span><div><small>ACHIEVEMENT UNLOCKED · ${achGot.size}/${Object.keys(ACH).length}</small><b>${t}</b><div class="o-muted">${d}</div></div>`;
+  document.body.appendChild(el); setTimeout(() => el.remove(), 4200);
+}
+renderAch();
+$("#sbAch").addEventListener("click", () => { $("#terminal").scrollIntoView({behavior:"smooth"}); setTimeout(() => runCmd("secrets"), 500); });
+const themesSeen = new Set(JSON.parse(localStorage.getItem("themesSeen") || "[]"));
+function trackTheme(n){ themesSeen.add(n); localStorage.setItem("themesSeen", JSON.stringify([...themesSeen])); if (THEMES.every(t => themesSeen.has(t))) unlock("themes"); }
+trackTheme($("#sbThemeName").textContent);
+const _setTheme = setTheme; setTheme = n => { const ok = _setTheme(n); if (ok) trackTheme(n); return ok; };
+
+/* ===================== PROJECT TABS ===================== */
+function openProject(id, scroll){
+  $$(".repo").forEach(r => r.classList.toggle("on", r.dataset.p === id));
+  $$(".proj").forEach(p => p.classList.toggle("on", p.id === "proj-"+id));
+  if (id === "robot") robot.resize();
+  if (scroll) $("#projects").scrollIntoView({behavior:"smooth"});
+}
+$$(".repo").forEach(r => r.addEventListener("click", () => openProject(r.dataset.p)));
+
+/* feedback loop + DAR bars (animate when visible) */
+const projIO = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; projIO.unobserve(e.target);
+  if (e.target.id === "loopCard") {
+    $$(".track", e.target).forEach(tr => {
+      const seg = tr.dataset.seg.split(",");
+      tr.innerHTML = seg.map(s => `<i class="${s[0]}" title="${s.slice(1)} day(s)"></i>`).join("");
+      setTimeout(() => $$("i", tr).forEach((el,i) => el.style.width = (seg[i].slice(1)/41*100)+"%"), 60);
+    });
+    const el = $("#loopTo"), t0 = performance.now();
+    (function f(t){ const p = Math.min(1,(t-t0)/1600); el.textContent = Math.round(41 - 31*(1-Math.pow(1-p,3))); if (p<1) requestAnimationFrame(f); })(t0);
+  } else $$(".bar i", e.target).forEach(i => i.style.width = (i.dataset.w/60*100)+"%");
+}), {threshold:.35});
+projIO.observe($("#loopCard")); projIO.observe($("#darCard"));
+
+/* ===================== CI PIPELINE (ETAS) ===================== */
+const STAGES = [
+  ["Install RTA tools","ISOLAR · RTA-RTE · RTA-OS · MemMap", ["fetching RTA toolchain…","ISOLAR-B ✓  RTA-RTE ✓  RTA-OS ✓  MemMap ✓"]],
+  ["Build plugins","ATF / QTF test plugins", ["building ATF + QTF plugins…","plugins ready"]],
+  ["Stage 1 · ATF","PreConfGen → ConfGen → PreCodeGen → CodeGen", ["PreConfGen: system description + .arxml loaded","ConfGen: validations passed · default config generated","ECU configs: mem · com · can · eth","PreCodeGen: applying specified config changes","CodeGen: component source code generated"]],
+  ["Stage 2 · QTF","build vECU · run & test", ["generate RTA-RTE · RTA-OS · MCAL · VRTA","linking VECU executable… done","boot vECU · virtual Ethernet up (192.168.1.10)","TEST udp_invalid_port: send UDP 192.168.1.1 → :4660","  ← ICMP type 3 code 3 “Port Unreachable”  <span class='o-acc'>PASS</span>"]],
+  ["Test report","JUnit · HTML", ["collecting results…","<span class='o-acc'>✓ all tests passed</span> · feedback in minutes, not weeks"]],
+];
+$("#pipeline").innerHTML = STAGES.map(([t,s]) => `<div class="stage"><div class="st"><span class="ico"></span>${t}</div><div class="sub">${s}</div></div>`).join("");
+let ciBusy = false;
+async function runPipeline(){
+  if (ciBusy) return; ciBusy = true;
+  const log = $("#ciLog"), st = $$(".stage"), btn = $("#ciRun"), stat = $("#ciStatus"), t0 = Date.now();
+  const w = ms => new Promise(r => setTimeout(r, reduced ? 0 : ms));
+  const ts = () => `<span class="t">[${String(((Date.now()-t0)/1000).toFixed(1)).padStart(4)}s]</span> `;
+  st.forEach(s => s.className = "stage"); log.innerHTML = ""; btn.disabled = true; btn.textContent = "⏳ running…";
+  const sha = Math.random().toString(16).slice(2,9);
+  log.innerHTML += `${ts()}trigger: push <span class="o-warn">${sha}</span> → main\n`; stat.textContent = `running · commit ${sha}`;
+  for (let i = 0; i < STAGES.length; i++) {
+    st[i].classList.add("run"); log.innerHTML += `${ts()}<span class="o-acc2">▶ ${STAGES[i][0]}</span>\n`;
+    for (const l of STAGES[i][2]) { await w(380 + Math.random()*320); log.innerHTML += `${ts()}  ${l}\n`; log.scrollTop = log.scrollHeight; }
+    st[i].classList.replace("run","ok");
+  }
+  stat.innerHTML = `<span class="o-acc">✓ passed</span> · commit ${sha} · ${((Date.now()-t0)/1000).toFixed(1)}s`;
+  btn.disabled = false; btn.textContent = "↻ Run again"; ciBusy = false; unlock("pipeline");
+}
+$("#ciRun").addEventListener("click", runPipeline);
+
+/* ===================== ROBOT SIMULATOR ===================== */
+const robot = (function(){
+  const cv = $("#field"), ctx = cv.getContext("2d"), wrap = $("#fieldWrap"), logEl = $("#btLog");
+  let W = 800; const H = 450;
+  let scale = 1, last = performance.now();
+  const R = { x:150, y:330, a:-Math.PI/5, move:"S", arm:0, armT:0 };
+  const rnd = (a,b) => a + Math.random()*(b-a);
+  const patches = [
+    {x:560,y:120,r:70,v:[180,330],c:"#2f6fb3"},
+    {x:330,y:200,r:85,v:[400,580],c:"#4e3a24"},
+    {x:640,y:340,r:75,v:[420,590],c:"#4e3a24"},
+    {x:150,y:120,r:60,v:[250,360],c:"#2f6fb3"},
+  ];
+  const flakes = Array.from({length:110}, () => ({x:rnd(0,1100), y:rnd(0,H), r:rnd(1,2.6)}));
+  const grass = Array.from({length:200}, () => ({x:rnd(0,1100), y:rnd(0,H), a:rnd(-.5,.5)}));
+  function log(t, cls=""){ logEl.insertAdjacentHTML("beforeend", `<div class="${cls}">${t}</div>`); while (logEl.children.length > 60) logEl.firstChild.remove(); logEl.scrollTop = logEl.scrollHeight; }
+  function resize(){ const w = cv.clientWidth; if (!w) return; const dpr = devicePixelRatio || 1; cv.width = w*dpr; cv.height = cv.clientHeight*dpr; W = Math.max(800, H*cv.width/cv.height); scale = Math.min(cv.width/W, cv.height/H); grass.concat(flakes).forEach(g => { if (g.x > W) g.x = rnd(0,W); }); }
+  const tip = () => { const d = 48 + R.arm*22; return {x: R.x + Math.cos(R.a)*d, y: R.y + Math.sin(R.a)*d}; };
+  const MSG = {F:"Going FORWARD",B:"Going BACKWARD",L:"Turning LEFT",R:"Turning RIGHT",S:"STOPPING"};
+  function cmd(c, src="pad"){
+    $$(".btpad button[data-c]").forEach(b => b.classList.toggle("on", b.dataset.c === c && "FBLR".includes(c)));
+    if ("FBLRS".includes(c)) {
+      if (R.arm > 0.05 && c !== "S") { log("Devestator: Retract arm before driving!", "in"); return; }
+      if (R.move === c && src === "key") return; R.move = c; log("Devestator: " + MSG[c]);
+    } else if (c === "D") { R.move = "S"; R.armT = 1; log("Devestator: Decreasing Arm"); }
+    else if (c === "U") { R.armT = 0; log("Devestator: Retracting Arm"); }
+    else if (c === "M") measure();
+  }
+  function measure(){
+    log("Devestator: Taking Soil Measurement");
+    let v, p = null;
+    if (R.arm < .95) v = 1023;
+    else { const t = tip(); p = patches.find(q => Math.hypot(q.x-t.x, q.y-t.y) < q.r); v = Math.round(p ? rnd(...p.v) : rnd(640, 980)); }
+    const [lbl, col] = v > 1000 ? ["Not in Soil or DISCONNECTED","var(--dim)"] : v >= 600 ? ["Soil is DRY","#d29922"] : v >= 370 ? ["Soil is HUMID","#3fb950"] : ["Sensor in WATER","#2f81f7"];
+    setTimeout(() => {
+      log(`Sensor: ${lbl} [${v}]`);
+      $("#gVal").textContent = v; $("#gVal").style.color = col; $("#gVal").className = "";
+      $("#gTxt").textContent = lbl + (v > 1000 ? " · lower the arm first (Q / Arm Down)" : "");
+      $("#gNeedle").style.left = Math.min(100, v/1023*100) + "%";
+      if (v < 370) unlock("water");
+    }, 450);
+  }
+  function armViz(){
+    const i = Math.round(80 + 80*R.arm), j = Math.floor(80*R.arm);
+    $("#sB").textContent = i+"°"; $("#sT").textContent = j+"°";
+    $("#sState").textContent = R.arm >= 1 ? "probe in soil ✓" : R.arm <= 0 ? "arm retracted" : "moving synchronously…";
+    const a1 = (-35 + 45*R.arm) * Math.PI/180, x2 = 40 + Math.cos(a1)*62, y2 = 62 + Math.sin(a1)*62, a2 = (30 + 65*R.arm) * Math.PI/180;
+    const s1 = $("#seg1"), s2 = $("#seg2"), jn = $("#joint");
+    s1.setAttribute("x2", x2); s1.setAttribute("y2", y2); jn.setAttribute("cx", x2); jn.setAttribute("cy", y2);
+    s2.setAttribute("x1", x2); s2.setAttribute("y1", y2); s2.setAttribute("x2", x2 + Math.cos(a2)*36); s2.setAttribute("y2", y2 + Math.sin(a2)*36);
+  }
+  function step(dt){
+    const sp = 90*dt, rs = 1.8*dt;
+    if (R.move === "F" || R.move === "B") { const s = R.move === "F" ? sp : -sp*.7; R.x += Math.cos(R.a)*s; R.y += Math.sin(R.a)*s; }
+    if (R.move === "L") R.a -= rs; if (R.move === "R") R.a += rs;
+    R.x = Math.max(40, Math.min(W-40, R.x)); R.y = Math.max(40, Math.min(H-40, R.y));
+    const prev = R.arm; R.arm += Math.sign(R.armT - R.arm) * Math.min(Math.abs(R.armT - R.arm), dt*.9);
+    if (prev !== R.arm) {
+      armViz();
+    }
+  }
+  function draw(){
+    const cw = cv.width, ch = cv.height;
+    ctx.setTransform(1,0,0,1,0,0); ctx.fillStyle = "#2c3d26"; ctx.fillRect(0,0,cw,ch);
+    ctx.setTransform(scale,0,0,scale,(cw-W*scale)/2,(ch-H*scale)/2);
+    ctx.fillStyle = "#2c3d26"; ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle = "rgba(140,190,110,.35)"; ctx.lineWidth = 1.5;
+    grass.forEach(g => { ctx.beginPath(); ctx.moveTo(g.x,g.y); ctx.lineTo(g.x+g.a*8,g.y-9); ctx.stroke(); });
+    patches.forEach(p => { const gr = ctx.createRadialGradient(p.x,p.y,4,p.x,p.y,p.r); gr.addColorStop(0,p.c); gr.addColorStop(.75,p.c+"cc"); gr.addColorStop(1,p.c+"00"); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7); ctx.fill(); });
+    ctx.fillStyle = "rgba(255,255,255,.75)"; flakes.forEach(f => { ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,7); ctx.fill(); });
+    ctx.save(); ctx.translate(R.x,R.y); ctx.rotate(R.a);
+    ctx.fillStyle = "rgba(0,0,0,.35)"; ctx.fillRect(-36,-30,72,64);
+    ctx.fillStyle = "#111"; ctx.fillRect(-38,-32,76,14); ctx.fillRect(-38,18,76,14);
+    ctx.strokeStyle = "#3a3a3a"; ctx.lineWidth = 2; for (let k=-34;k<38;k+=8){ ctx.beginPath(); ctx.moveTo(k,-32); ctx.lineTo(k,-18); ctx.moveTo(k,18); ctx.lineTo(k,32); ctx.stroke(); }
+    ctx.fillStyle = "#1d1d1d"; ctx.strokeStyle = "#444"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.roundRect(-30,-19,60,38,5); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#1e5fd6"; ctx.fillRect(-20,-12,12,10); ctx.fillStyle = "#2ea043"; ctx.fillRect(-24,4,14,9);
+    const d = 48 + R.arm*22;
+    ctx.strokeStyle = "#0d0d0d"; ctx.lineWidth = 9; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(4,0); ctx.lineTo(d,0); ctx.stroke();
+    ctx.strokeStyle = "#555"; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = "#2a62d6"; ctx.fillRect(0,-5,9,10);
+    ctx.fillStyle = R.arm > .95 ? "#7ee787" : "#c9a227"; ctx.beginPath(); ctx.arc(d,0,5,0,7); ctx.fill();
+    if (R.arm > .95) { ctx.strokeStyle = "rgba(126,231,135,.7)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(d,0,10 + 4*Math.sin(performance.now()/180),0,7); ctx.stroke(); }
+    if (R.move !== "S") { ctx.fillStyle = "#ff5f57"; ctx.beginPath(); ctx.arc(-26,0,3,0,7); ctx.fill(); }
+    ctx.restore();
+  }
+  let visible = false;
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) { resize(); last = performance.now(); } }).observe(cv);
+  (function loop(t){ const dt = Math.min(.05,(t-last)/1000); last = t; if (visible) { step(dt); draw(); } requestAnimationFrame(loop); })(last);
+  addEventListener("resize", resize);
+  const KEYS = {w:"F",arrowup:"F",s:"B",arrowdown:"B",a:"L",arrowleft:"L",d:"R",arrowright:"R",q:"D",e:"U",m:"M"," ":"S"};
+  wrap.addEventListener("keydown", e => { const c = KEYS[e.key.toLowerCase()]; if (!c) return; e.preventDefault(); e.stopPropagation(); if (!e.repeat) cmd(c, "key"); });
+  wrap.addEventListener("keyup", e => { const c = KEYS[e.key.toLowerCase()]; if (c && "FBLR".includes(c) && R.move === c) cmd("S"); });
+  wrap.addEventListener("click", () => wrap.focus({preventScroll:true}));
+  $$(".btpad button[data-c]").forEach(b => b.addEventListener("click", () => cmd(b.dataset.c)));
+  armViz();
+  log("Connected to HC-08 · 9600 baud", "in");
+  log("Devestator: ready.");
+  return { resize, cmd };
+})();
+
+/* ===================== AWS ARCHITECTURE ===================== */
+(function aws(){
+  const svg = $("#awsSvg"), NS = "http://www.w3.org/2000/svg";
+  const N = {
+    user:{x:60,y:60,c:"#57606a",i:"👤",l:"User"}, browser:{x:220,y:60,c:"#30363d",i:"🖥",l:"Browser"}, s3f:{x:540,y:60,c:"#3f8624",i:"🪣",l:"S3 Frontend"},
+    cognito:{x:80,y:210,c:"#dd344c",i:"🪪",l:"Cognito"}, api:{x:320,y:210,c:"#e7157b",i:"</>",l:"API Gateway"},
+    lget:{x:80,y:360,c:"#ed7100",i:"λ",l:"λ Get DB Items"}, lup:{x:320,y:360,c:"#ed7100",i:"λ",l:"λ Upload Video"}, lvid:{x:560,y:360,c:"#ed7100",i:"λ",l:"λ Get Video"},
+    ddb:{x:200,y:490,c:"#3b48cc",i:"⛁",l:"DynamoDB"}, s3v:{x:460,y:490,c:"#3f8624",i:"🪣",l:"S3 Videos"},
+  };
+  const E = [["user","browser"],["browser","s3f"],["browser","api"],["browser","cognito"],["cognito","api"],["api","lget"],["api","lup"],["api","lvid"],["lget","ddb"],["lup","ddb"],["lup","s3v"],["lvid","s3v"],["browser","s3v",1]];
+  const el = (t,a,p=svg) => { const e = document.createElementNS(NS,t); for (const k in a) e.setAttribute(k,a[k]); p.appendChild(e); return e; };
+  const edges = {};
+  E.forEach(([a,b,d]) => { edges[a+b] = edges[b+a] = el("line",{x1:N[a].x,y1:N[a].y,x2:N[b].x,y2:N[b].y,class:"edge"+(d?" dashed":"")}); });
+  for (const k in N) { const n = N[k], g = el("g",{class:"node"}); n.g = g;
+    el("rect",{x:n.x-28,y:n.y-28,width:56,height:56,rx:10,fill:n.c},g);
+    el("text",{x:n.x,y:n.y+8,"text-anchor":"middle",class:"ic"},g).textContent = n.i;
+    el("text",{x:n.x,y:n.y+44,"text-anchor":"middle",class:"lb"},g).textContent = n.l; }
+  const pk = el("circle",{r:7,class:"packet",opacity:0}), pl = el("text",{class:"plabel","text-anchor":"middle",opacity:0});
+  const FLOWS = {
+    "🌐 Browse": [["user","browser","open website"],["browser","s3f","GET index.html · js · css (public, static hosting)"],["s3f","browser","static frontend files"],["browser","api","<b>GET /movies</b> (no auth)"],["api","lget","invoke Lambda"],["lget","ddb","scan VideoItems (IAM role)"],["ddb","lget","items"],["lget","api","sorted by date"],["api","browser","JSON → render featured &amp; user video cards"]],
+    "🔑 Sign in": [["user","browser","enter credentials"],["browser","cognito","sign-up / sign-in via amazon-cognito-identity-js"],["cognito","browser","e-mail verification · <b>JWT access token</b>"]],
+    "▶ Watch": [["browser","api","<b>GET /movies/{videoID}</b> + JWT header"],["api","cognito","Cognito authorizer validates token"],["cognito","api","✓ authorized"],["api","lvid","invoke Lambda"],["lvid","s3v","create presigned GET URL (IAM role)"],["lvid","api","presigned URL"],["api","browser","presigned URL"],["browser","s3v","stream video directly from private bucket"]],
+    "⬆ Upload": [["browser","api","<b>POST /movies</b> + JWT · {title, author, type, time}"],["api","cognito","Cognito authorizer validates token"],["cognito","api","✓ authorized"],["api","lup","invoke Lambda"],["lup","ddb","putItem — videoID = uuid4()"],["lup","s3v","presigned PUT URL (content-type, ≤ 50 MB)"],["lup","api","upload URL"],["api","browser","upload URL"],["browser","s3v","PUT video file → done, notify user"]],
+  };
+  const played = new Set(); let run = 0;
+  const btns = $("#flowBtns"), list = $("#flowSteps");
+  btns.innerHTML = Object.keys(FLOWS).map(f => `<button>${f}</button>`).join("");
+  const anim = (a,b,lab,ms) => new Promise(res => {
+    const t0 = performance.now(), my = run;
+    pk.setAttribute("opacity",1); pl.setAttribute("opacity",1); pl.textContent = lab.replace(/<[^>]+>/g,"").replace("&amp;","&").slice(0,28);
+    (function f(t){ if (my !== run) return res(false); const p = Math.min(1,(t-t0)/ms), e = p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+      const x = a.x+(b.x-a.x)*e, y = a.y+(b.y-a.y)*e; pk.setAttribute("cx",x); pk.setAttribute("cy",y); pl.setAttribute("x",x); pl.setAttribute("y",y-14);
+      p < 1 ? requestAnimationFrame(f) : res(true); })(t0);
+  });
+  async function play(name, btn){
+    const my = ++run, steps = FLOWS[name];
+    $$("button", btns).forEach(b => b.classList.toggle("on", b === btn));
+    list.innerHTML = steps.map(([a,b,d]) => `<li><span class="o-acc2">${N[a].l}</span> → <span class="o-acc2">${N[b].l}</span><br>${d}</li>`).join("");
+    const lis = $$("li", list);
+    for (let i = 0; i < steps.length; i++) {
+      const [a,b] = steps[i];
+      $$(".edge.hot,.node.hot", svg).forEach(x => x.classList.remove("hot"));
+      edges[a+b].classList.add("hot"); N[a].g.classList.add("hot"); N[b].g.classList.add("hot");
+      lis.forEach((li,j) => li.className = j < i ? "done" : j === i ? "cur" : "");
+      lis[i].scrollIntoView({block:"nearest"});
+      if (!await anim(N[a], N[b], steps[i][2], reduced ? 1 : 900)) return;
+      await new Promise(r => setTimeout(r, 250));
+      if (my !== run) return;
+    }
+    lis.forEach(li => li.className = "done");
+    $$(".edge.hot,.node.hot", svg).forEach(x => x.classList.remove("hot")); pk.setAttribute("opacity",0); pl.setAttribute("opacity",0);
+    played.add(name); if (played.size === Object.keys(FLOWS).length) unlock("aws");
+  }
+  $$("button", btns).forEach(b => b.addEventListener("click", () => play(b.textContent, b)));
+  window.playAwsFlow = i => { const b = $$("button", btns)[i]; b && play(b.textContent, b); };
+
+  const DDB = [
+    ["6debebd0-c0f2-4c7c-adbc-ca1735fc9261","Jannik",1687382506892,"Crazy Stuff going on",0],
+    ["166c246c-cb2e-43fe-b672-cfafac8086ac","Jannik",1687381491756,"Spongebob",0],
+    ["91c20fc2-5acd-4371-8b13-ccecf96bd4e8","Jannik",1687381140744,"Sieht gut aus",0],
+    ["a41cebd9-0dc2-44d9-b00b-ac83eb90fd7e","Jack",1687383272172,"Frog chilling his life",0],
+    ["d0616776-6460-4c62-9d6f-243e724b0a30","Steve",1687456368866,"Video from my last vacation",0],
+    ["b5692087-4b94-4529-9714-93df46bc3560","System",1687380547559,"Lily Pads",1],
+    ["eac673b7-6d95-482b-b110-f7fc7b6dd8fb","System",1687382506892,"Birds flying in Sunset",1],
+  ];
+  window.DDB = DDB;
+  $("#ddbBody").innerHTML = DDB.map(r => `<tr title="${new Date(r[2]).toLocaleString()}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${esc(r[3])}</td><td><span class="ty ${r[4]?"f":""}">${r[4]?"1 · featured":"0 · user"}</span></td></tr>`).join("");
+  $$("#ddbBody tr").forEach((tr,i) => tr.addEventListener("click", () => {
+    const t = DDB[i][3];
+    if (t.startsWith("Frog")) return frog();
+    if (t === "Spongebob") return toast("🍍 Who lives in a pineapple under the sea?");
+    if (t === "Lily Pads") return toast("🪷 …perfect spot for a frog to chill. Hmm.");
+    toast(`▶ GET /movies/${DDB[i][0].slice(0,8)}… → 401 Unauthorized (please sign in 😉)`);
+  }));
+})();
+
+/* ===================== LIGHTBOX ===================== */
+(function lightbox(){
+  const lb = document.createElement("div"); lb.id = "lightbox";
+  lb.innerHTML = `<button class="nav prev" aria-label="Previous">‹</button><img alt=""><div class="cap"></div><button class="nav next" aria-label="Next">›</button>`;
+  document.body.appendChild(lb);
+  let set = [], idx = 0;
+  const show = () => { const s = set[idx]; $("img", lb).src = s.dataset.src; $(".cap", lb).innerHTML = `${s.dataset.cap} <span class="o-muted">· ${idx+1}/${set.length}</span>`; };
+  $$(".shot[data-src]").forEach(s => s.addEventListener("click", () => {
+    set = $$(".shot[data-src]", s.closest(".proj")); idx = set.indexOf(s); show(); lb.classList.add("show");
+  }));
+  const go = d => { idx = (idx + d + set.length) % set.length; show(); };
+  $(".prev", lb).addEventListener("click", e => { e.stopPropagation(); go(-1); });
+  $(".next", lb).addEventListener("click", e => { e.stopPropagation(); go(1); });
+  lb.addEventListener("click", () => lb.classList.remove("show"));
+  addEventListener("keydown", e => { if (!lb.classList.contains("show")) return;
+    if (e.key === "Escape") lb.classList.remove("show"); else if (e.key === "ArrowLeft") go(-1); else if (e.key === "ArrowRight") go(1); });
+})();
+
+/* ===================== MORE EASTER EGGS ===================== */
+function sl(){
+  const t = document.createElement("div"); t.className = "train";
+  t.textContent = String.raw`      ====        ________                ___________
+  _D _|  |_______/        \__I_I_____===__|_________|
+   |(_)---  |   H\________/ |   |        =|___ ___|      HITACHI RAIL
+   /     |  |   H  |  |     |   |         ||_| |_||     _________________
+  |      |  |   H  |__--------------------| [___] |   =|                 |
+  | ________|___H__/__|_____/[][]~\_______|       |   -|  JANNIK EXPRESS |
+  |/ |   |-----------I_____I [][] []  D   |=======|____|_________________|
+__/ =| o |=-~~\  /~~\  /~~\  /~~\ ____Y___________|__|__________________|_
+ |/-=|___|=    ||    ||    ||    |_____/~\___/          |_D__D__D_|  |_D__D|
+  \_/      \O=====O=====O=====O_/      \_/               \_/   \_/    \_/  \_/`;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 7200); unlock("sl");
+}
+function frog(){ const f = document.createElement("div"); f.className = "frog"; f.textContent = "🐸"; document.body.appendChild(f); setTimeout(() => f.remove(), 4600); toast("🐸 Frog chilling his life — by Jack, June 2023"); unlock("frog"); }
+let snowRAF = null;
+function letItSnow(){
+  let c = $("#fx"); if (!c) { c = document.createElement("canvas"); c.id = "fx"; document.body.appendChild(c); }
+  const ctx = c.getContext("2d"); c.width = innerWidth; c.height = innerHeight;
+  const fl = Array.from({length:180}, () => ({x:Math.random()*c.width, y:Math.random()*-c.height, r:1+Math.random()*3, s:.6+Math.random()*1.6, w:Math.random()*6}));
+  cancelAnimationFrame(snowRAF); const end = performance.now() + 12000;
+  (function f(t){ ctx.clearRect(0,0,c.width,c.height); ctx.fillStyle = "rgba(255,255,255,.85)"; let alive = 0;
+    fl.forEach(p => { p.y += p.s; p.x += Math.sin((t/1000)+p.w)*.6; if (p.y > c.height && t < end) p.y = -5; if (p.y <= c.height) alive++; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7); ctx.fill(); });
+    if (alive) snowRAF = requestAnimationFrame(f); else ctx.clearRect(0,0,c.width,c.height); })(performance.now());
+  toast("❄ It was snowing when we field-tested the robot, too."); unlock("snow");
+}
+let keyBuf = "";
+addEventListener("keydown", e => {
+  if (/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName) || document.activeElement.id === "fieldWrap" || e.key.length !== 1) return;
+  keyBuf = (keyBuf + e.key.toLowerCase()).slice(-12);
+  if (keyBuf.endsWith("snow")) letItSnow();
+  else if (keyBuf.endsWith("choochoo")) sl();
+  else if (keyBuf.endsWith("frog")) frog();
+});
+let avClicks = 0, avT;
+$(".avatar")?.addEventListener("click", () => { clearTimeout(avT); avT = setTimeout(() => avClicks = 0, 1500);
+  if (++avClicks === 5) { avClicks = 0; toast("👋 Hi! Psst… there are " + Object.keys(ACH).length + " secrets hidden here. Type 'secrets' in the terminal."); } });
+console.log("%c  JF  %c Hey fellow developer! 👋", "background:#7ee787;color:#0b0e14;font-weight:800;padding:4px 8px;border-radius:4px", "color:#7ee787;font-weight:600");
+console.log("%cThis portfolio hides " + Object.keys(ACH).length + " achievements. Hints: ↑↑↓↓←→←→BA · type 'snow' anywhere · the terminal knows 'sl' · check the DynamoDB table…", "color:#79c0ff");
 </script>
 </body>
 </html>
